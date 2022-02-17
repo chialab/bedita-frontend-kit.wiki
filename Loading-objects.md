@@ -1,5 +1,6 @@
-The `Calendar` Component can be use to filter and group events list in order to create calendar views.
+## Calendar
 
+The `CalendarComponent` can be use to filter and group events list in order to create calendar views.  
 First, make sure the Controller correctly loads the `Calendar` Component:
 
 ```php
