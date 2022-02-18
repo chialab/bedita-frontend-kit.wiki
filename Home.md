@@ -20,4 +20,4 @@ $this->addPlugin('Chialab/FrontendKit');
 
 ## Instruction
 
-Please read Wiki pages to correctly setup the frontend.
+Please read the [Wiki](https://github.com/chialab/bedita-frontend-kit/wiki) to correctly setup the frontend.
