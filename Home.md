@@ -3,17 +3,21 @@ It covers objects routing and loading, views composition and auth-based staging 
 
 ## Usage
 
-You can install the plugin using composer:
+You can install the plugin using [Composer](https://getcomposer.org).
+
+The recommended way to install Composer packages is:
 
 ```sh
 $ composer require chialab/frontend-kit
 ```
 
-Then, remember to load it as plugin in your Cake application:
+Then, you have to load it as plugin in your Cake application:
 
 **src/Application.php**
 ```php
 $this->addPlugin('Chialab/FrontendKit');
 ```
+
+## Instruction
 
 Please read Wiki pages to correctly setup the frontend.
