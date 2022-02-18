@@ -133,8 +133,23 @@ Sometimes, using presets is not enough and you need to handle images metadata in
 
 ### Position
 
-Todo
+Some projects define two custom properties for `images`: `position_x` and `position_y`. Those properties can be used to detect the main area of the image in order to crop it correctly using the CSS rules `object-fit` and `object-position`.
+
+```twig
+<img
+    src="{{ Poster.url(object) }}"
+    style="object-fit: cover; object-position: {{ Poster.position(object) }}"
+/>
+```
 
 ### Variants
 
-Todo
+Editors can provide more of one poster image for an object. For example, the first one may be used for desktop viewports, while the second one for phones and tablets.
+
+Using the `Poster` helper you can access to a specific image using its index:
+
+```twig
+{% if Poster.exists(object, { 'variant': 1 }) %}
+    {{ Poster.image(object, 'default', { 'alt': img.title }, { 'variant': 1 })|raw }}
+{% endif %}
+```
