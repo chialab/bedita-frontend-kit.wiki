@@ -52,18 +52,38 @@ class AppView extends BaseAppView
 
 ## Custom helpers
 
-#### `DateRanges`
+### `DateRanges`
+
+##### `function formatRange($range)`
+
+Format event's date ranges.
+
+**Example**
+
+```twig
+<ul>
+    {% for range in object.date_ranges %}
+        <li>{{ DateRanges.formatRange(range) }}</li>
+    {% endfor %}
+</ul>
+```
+
+##### `function getClosestRange(array $ranges)`
+
+Get the closest date to the current time in a list of ranges.
+
+### `Thumb`
 
 Todo
 
-#### `Thumb`
+### `Media`
 
 Todo
 
-#### `Poster`
+### `Poster`
 
 Todo
 
-#### `Manager`
+### `Manager`
 
 Todo
