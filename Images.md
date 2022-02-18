@@ -94,8 +94,30 @@ This helper automatically detects the correct entity to render and exposes some 
 or 
 
 ```twig
+<img src="{{ Poster.url(object) }}" />
+```
+
+### Exists and fallback
+
+When the helper can't find an image candidate, it will render a fallback image if configured:
+
+**config/app.php**
+```php
+return [
+    'FallbackImage' => 'fallback-image.png',
+];
+```
+
+**With fallback**
+
+```twig
+{{ Poster.image(object)|raw }}
+```
+
+**Without fallback**
+```twig
 {% if Poster.exists(object) %}
-    <img src="{{ Poster.url(object) }}" />
+    {{ Poster.image(object)|raw }}
 {% endif %}
 ```
 
@@ -107,3 +129,12 @@ Sometimes, using presets is not enough and you need to handle images metadata in
 {% if Poster.exists(object) %}
     <img src="{{ Poster.url(object) }}" data-orientation="{{ Poster.orientation(object) }}" />
 {% endif %}
+```
+
+### Position
+
+Todo
+
+### Variants
+
+Todo
