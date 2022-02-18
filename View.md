@@ -72,18 +72,17 @@ Format event's date ranges.
 
 Get the closest date to the current time in a list of ranges.
 
-### `Thumb`
+### `Thumb`, `Media` and `Poster`
 
-Todo
-
-### `Media`
-
-Todo
-
-### `Poster`
-
-Todo
+See the [Images](./Images) section.
 
 ### `Manager`
 
-Todo
+##### `function isEnabled()`
+
+Check if staging features are enabled.
+
+
+##### `function getViewUrl()`
+
+Get the CMS url to edit the current page main content.
