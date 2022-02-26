@@ -4,7 +4,7 @@ Images are often uploaded with the CMS using high resolutions. When used in the 
 
 In order to create the correct file to use in the frontend, you need to use the `Thumb` helper.
 
-### Render <img> block
+### Render `<img />` blocks
 
 The `Thumb` helper can be used to generate an `<img>` tag with the generated source:
 
