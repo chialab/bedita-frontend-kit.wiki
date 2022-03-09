@@ -61,6 +61,7 @@ class AppController extends Controller
 
 ```php
 $children = $this->Objects->loadObjects(['parent' => 'parent-uname']);
+```
 
 #### Load an object by uname
 
