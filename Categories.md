@@ -4,6 +4,8 @@ Since filtering categories is not as easy as one thinks, Frontend Kit provides a
 
 ## Usage
 
+First, load the component in the controller `initialize` method:
+
 **src/Controller/AppController.php**
 ```php
 /**
@@ -17,6 +19,22 @@ public function initialize(): void
 }
 ```
 
+### Examples
+
+#### Filter children by category
+
+```php
+$query = $this->Objects->loadObjects(['parent' => 'parent-uname']);
+$query = $this->Categories->filterByCategories($query, ['music']);
+```
+
+#### Exclude some categorized objects
+
+```php
+$query = $this->Objects->loadObjects();
+$query = $this->Categories->filterExcludeByCategories($query, ['soccer']);
+```
+
 ### Strategies
 
 Basically, there are two methods to filter/filter out objects using categories:
@@ -25,3 +43,8 @@ Basically, there are two methods to filter/filter out objects using categories:
 * `exists`: check the existence of a record in the linking table between object and category
 
 Each method can have a significant impact in loading times, depending on the quantity of objects to filter out. If the parent query already applies a filter, the `exists` strategy could be more efficient.
+
+```php
+$query = $this->Objects->loadObjects(['id' => [1, 14, 27, 40]]);
+$query = $this->Categories->filterByCategories($query, ['music'], 'exists');
+```
