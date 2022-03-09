@@ -24,12 +24,38 @@ class AppController extends Controller {
     public function today()
     {
         $query = $this->Objects->loadObjects([], 'events');
-        $events = $this->Calendar->groupByDay($query, ...$this->Calendar->today());
+        $query = $this->Calendar->findGroupedByDay($query, ...$this->Calendar->today());
         $events = $this->paginate($query);
 
         $this->set(compact('events'));
     }
 }
+```
+
+### Filtering
+
+You can combine Calendar methods with other components. For example, a common use case is to filter events by category using the [`CategoryComponent`](./Categories):
+
+```php
+$query = $this->Objects->loadObjects([], 'events');
+$query = $this->Calendar->findGroupedByDay($query, ...$this->Calendar->today());
+$query = $this->Categories->filterByCategories($query, ['music']);
+$events = $this->paginate($query);
+```
+
+A more complex filter can involve custom properties. In this case, you can refer to the [CakePHP documentation](https://book.cakephp.org/3/en/orm/query-builder.html) for building the query you need:
+
+```php
+$query = $this->Objects->loadObjects([], 'events');
+$query = $this->Calendar->findGroupedByDay($query, ...$this->Calendar->today());
+$query = $query->where(fn (QueryExpression $exp, Query $query) => $exp->notEq(
+    new FunctionExpression('JSON_EXTRACT', [
+        new IdentifierExpression($query->getRepository()->aliasField('custom_props')),
+        '$.priority',
+    ]),
+    'low'
+));
+$events = $this->paginate($query);
 ```
 
 ### Range methods
