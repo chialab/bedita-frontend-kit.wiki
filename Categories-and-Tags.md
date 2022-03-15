@@ -45,6 +45,16 @@ $categories = $this->Categories->load('events', $parentCategory->id);
 $this->set(compact('categories'));
 ```
 
+### Tags
+
+The `load` method can be used to fetch tags:
+
+```php
+$tags = $this->Categories->load('events');
+
+$this->set(compact('tags'));
+```
+
 ### Filters
 
 #### Filter children by category
