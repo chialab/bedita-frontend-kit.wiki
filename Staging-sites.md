@@ -2,6 +2,32 @@ A website deployment can be configured to serve draft contents and editor utilit
 
 FrontedKit provides components, controllers, helpers and utilities to correctly setup and configure a staging site.
 
+## Application
+
+Staging sites works using the cake's [Authentication plugin](https://github.com/cakephp/authentication). Remember to load it into your application
+
+**src/Controller/Application.php**
+```php
+public function bootstrap()
+{
+    parent::bootstrap();
+
+    $this->addPlugin('Authentication');
+}
+```
+
+as well as the `AuthenticationMiddleware`:
+
+**src/Controller/Application.php**
+```php
+public function middleware($middlewareQueue)
+{
+    return $middlewareQueue
+        // Add authentication middleware only on staging sites.
+        ->add(new AuthenticationMiddleware(new AuthenticationServiceProvider('/login')));
+}
+```
+
 ## Controllers
 
 Protected pages must load the `StagingComponent` in their initialization method. You can also load the component in the general `AppController` in order to inherit the feature in all application controllers:
@@ -64,6 +90,14 @@ use Chialab\FrontendKit\Traits\AuthTrait;
 class AuthController extends AppController
 {
     use AuthTrait;
+
+    /**
+     * {@inheritDoc}
+     */
+    protected function getHomeRoute()
+    {
+        return ['_name' => 'pages:home'];
+    }
 }
 ```
 
