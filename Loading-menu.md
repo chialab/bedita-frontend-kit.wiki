@@ -22,7 +22,7 @@ public function beforeRender()
 
 Please note that the `Menu` component only loads branches with the `menu = true` param in the tree.
 
-### Configuration
+## Configuration
 
 By the default, the `Menu` objects loader is configured to load hydrate children and to not include any other relation. You can change loader configuration when loading the component:
 
