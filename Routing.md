@@ -54,23 +54,3 @@ $routes->connect(
     {{ object.title|raw }}
 </a>
 ```
-
-### Handling the `RecordNotFound` exception
-
-When the Objects loader cannot find an object, a `RecordNotFoundException` is raised by the Cake datasource. The default behavior for this exception is to render a 500 error. In order to address the exception to 404 page, it is recommended to wrap generic actions with `try`/`catch` statement:
-
-**src/Controller/PagesController.php**
-```php
-use GenericActionsTrait {
-    fallback as private _fallback;
-}
-
-public function fallback(string $path): Response
-{
-    try {
-        return $this->_fallback($path);
-    } catch (RecordNotFoundException $e) {
-        throw new NotFoundException(__('Page not found'), null, $e);
-    }
-}
-```
